@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1
+
+- Add KernelSU Modules catalog metadata and a validated immutable release workflow.
+- Require immutable releases for published module packages.
+
 ## 1.0.0
 
 - Initial independent HyperFlight release.

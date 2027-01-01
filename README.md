@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/logo.svg" width="112" height="112" alt="HyperFlight airplane mark">
+  <img src="assets/logo.png" width="112" height="112" alt="HyperFlight airplane mark">
 </p>
 
 <h1 align="center">HyperFlight</h1>
@@ -34,7 +34,7 @@ The setting used by HyperFlight is specific to Xiaomi HyperOS. Other Android ROM
 
 ## Install
 
-1. Download [`HyperFlight.zip`](https://github.com/ogur4ik1337/HyperFlight/releases/latest/download/HyperFlight.zip) from the latest release.
+1. Download the module ZIP from the [latest release](https://github.com/ogur4ik1337/HyperFlight/releases/latest).
 2. Install the ZIP in KernelSU Next.
 3. Open HyperFlight from the module list and use the switch.
 

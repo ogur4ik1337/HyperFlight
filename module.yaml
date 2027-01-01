@@ -1,0 +1,18 @@
+schemaVersion: 1
+id: hyperflight
+name: HyperFlight
+summary: Hide or show the airplane icon in the HyperOS status bar without changing airplane mode.
+description: README.md
+license: MIT
+homepage: https://ogur4ik1337.github.io/HyperFlight/
+support: https://github.com/ogur4ik1337/HyperFlight/issues
+tags:
+  - android
+  - hyperos
+  - kernelsu
+  - status-bar
+  - xiaomi
+icon: assets/logo.png
+authors:
+  - name: ogur4ik1337
+    url: https://github.com/ogur4ik1337
