@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Usage and support questions
+    url: https://github.com/ogur4ik1337/HyperFlight/discussions
+    about: Ask questions and share device compatibility reports in Discussions.

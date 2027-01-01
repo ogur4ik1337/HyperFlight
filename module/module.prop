@@ -1,0 +1,6 @@
+id=hyperflight
+name=HyperFlight
+version=v1.0.0
+versionCode=100
+author=ogur4ik1337
+description=Hide or show the flight mode icon in the status bar on supported HyperOS devices. This module does not turn flight mode on or off.

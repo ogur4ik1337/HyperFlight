@@ -1,0 +1,38 @@
+name: Bug report
+description: Report a reproducible HyperFlight issue.
+labels: [bug]
+body:
+  - type: input
+    id: device
+    attributes:
+      label: Device family
+      description: Xiaomi, Redmi, or POCO family. Do not include a serial number.
+    validations:
+      required: true
+  - type: input
+    id: hyperos
+    attributes:
+      label: HyperOS version
+      placeholder: OSx.y
+    validations:
+      required: true
+  - type: input
+    id: manager
+    attributes:
+      label: KernelSU / KernelSU Next version
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: What did you do, and what did you expect to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant output
+      description: Remove personal data, account details, and device identifiers.
+    validations:
+      required: false

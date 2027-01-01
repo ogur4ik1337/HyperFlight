@@ -1,0 +1,38 @@
+name: Release module
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Verify tag version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          module_version=$(sed -n 's/^version=v//p' module/module.prop)
+          tag_version=${TAG#v}
+          test "$module_version" = "$tag_version" || {
+            echo "Tag $TAG does not match module version $module_version" >&2
+            exit 1
+          }
+      - name: Check shell syntax
+        run: sh -n module/customize.sh module/switch.sh
+      - name: Build release archive
+        run: |
+          cd module
+          zip -r ../HyperFlight.zip . -x '*.DS_Store'
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v3
+        with:
+          generate_release_notes: true
+          files: HyperFlight.zip

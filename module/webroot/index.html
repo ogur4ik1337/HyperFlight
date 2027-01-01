@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101310">
+  <title>HyperFlight</title>
+  <link rel="stylesheet" href="https://mui.kernelsu.org/internal/colors.css">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: var(--background, #101310);
+      --surface: var(--tonalSurface, #191d19);
+      --surface-raised: var(--surfaceBright, #20251f);
+      --line: var(--outlineVariant, #333a32);
+      --text: var(--onSurface, #f1f4ed);
+      --muted: var(--onSurfaceVariant, #a6afa1);
+      --accent: var(--primary, #c3f36b);
+      --accent-ink: var(--onPrimary, #1b2410);
+      --danger: var(--error, #ffb4a9);
+      --shadow: #0005;
+      --radius: 28px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: var(--background, #f1f3ec);
+        --surface: var(--tonalSurface, #fff);
+        --surface-raised: var(--surfaceBright, #f7f9f3);
+        --line: var(--outlineVariant, #d9ded3);
+        --text: var(--onSurface, #20251e);
+        --muted: var(--onSurfaceVariant, #5e6859);
+        --accent: var(--primary, #b3e653);
+        --accent-ink: var(--onPrimary, #1b2410);
+        --danger: var(--error, #9e2920);
+        --shadow: #34402a12;
+      }
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { min-height: 100%; background: var(--bg); }
+    body {
+      min-height: 100dvh;
+      margin: 0;
+      padding: max(20px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom));
+      color: var(--text);
+      background: var(--bg);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    main { width: min(100%, 520px); margin: 0 auto; }
+    .topbar { display: flex; align-items: center; gap: 12px; min-height: 48px; margin-bottom: clamp(42px, 11vh, 88px); }
+    .brand { font-size: 18px; font-weight: 700; letter-spacing: -.035em; }
+    .edition { margin-left: auto; color: var(--muted); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+    h1 { max-width: 440px; margin: 0; font-size: clamp(34px, 9vw, 48px); line-height: 1.04; letter-spacing: -.055em; }
+    .intro { max-width: 390px; margin: 16px 0 28px; color: var(--muted); }
+    .control {
+      display: flex; align-items: center; gap: 16px; min-height: 104px;
+      padding: 20px; border: 1px solid var(--line); border-radius: var(--radius);
+      background: var(--surface); box-shadow: 0 18px 42px var(--shadow);
+    }
+    .plane {
+      display: grid; flex: 0 0 52px; width: 52px; height: 52px; place-items: center;
+      color: var(--muted); background: var(--surface-raised); border: 1px solid var(--line); border-radius: 18px;
+      transition: color 180ms ease, background 180ms ease, border-color 180ms ease;
+    }
+    .plane svg { width: 25px; height: 25px; }
+    .enabled .plane { color: var(--accent-ink); background: var(--accent); border-color: transparent; }
+    .copy { flex: 1; min-width: 0; }
+    .label { display: block; margin-bottom: 2px; font-size: 16px; font-weight: 650; letter-spacing: -.02em; }
+    #status { display: block; color: var(--muted); font-size: 14px; }
+    .switch {
+      position: relative; flex: 0 0 58px; width: 58px; height: 36px; margin: 0;
+      appearance: none; border: 1px solid #56604f; border-radius: 999px;
+      background: #424a3e; cursor: pointer; touch-action: manipulation;
+      transition: background 180ms ease, border-color 180ms ease;
+    }
+    .switch::after {
+      content: ""; position: absolute; top: 3px; left: 3px; width: 28px; height: 28px;
+      border-radius: 50%; background: #f7f8f4; box-shadow: 0 2px 5px #0004;
+      transition: transform 180ms cubic-bezier(.2,.8,.2,1);
+    }
+    .switch:checked { border-color: var(--accent); background: var(--accent); }
+    .switch:checked::after { transform: translateX(22px); background: var(--accent-ink); }
+    .switch:disabled { cursor: wait; opacity: .62; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .feedback {
+      display: flex; align-items: flex-start; gap: 10px; margin-top: 12px; padding: 14px 16px;
+      color: var(--danger); background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+      font-size: 14px; overflow-wrap: anywhere;
+    }
+    .feedback svg { flex: 0 0 18px; width: 18px; height: 18px; margin-top: 2px; }
+    .details { margin-top: 28px; padding: 0 2px; }
+    .detail { display: grid; grid-template-columns: 20px 1fr; gap: 10px; color: var(--muted); font-size: 14px; }
+    .detail + .detail { margin-top: 12px; }
+    .detail svg { width: 18px; height: 18px; margin-top: 2px; color: var(--accent); }
+    .foot { margin: 44px 2px 0; color: var(--muted); font-size: 12px; }
+    [hidden] { display: none !important; }
+    @media (max-width: 360px) {
+      body { padding-right: 16px; padding-left: 16px; }
+      .control { gap: 12px; padding: 16px; }
+      .plane { flex-basis: 46px; width: 46px; height: 46px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="topbar">
+      <span class="brand">HyperFlight</span>
+      <span class="edition">HyperOS module</span>
+    </header>
+
+    <section aria-labelledby="title">
+      <h1 id="title">Hide the airplane icon</h1>
+      <p class="intro">Control its visibility in the status bar. Airplane mode itself stays unchanged.</p>
+
+      <div class="control" id="control">
+        <span class="plane" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5L21 16Z" fill="currentColor"/></svg>
+        </span>
+        <span class="copy">
+          <label class="label" for="switch">Hide icon</label>
+          <span id="status" role="status" aria-live="polite">Checking setting…</span>
+        </span>
+        <input class="switch" type="checkbox" role="switch" id="switch" aria-label="Hide airplane mode icon" disabled>
+      </div>
+
+      <div class="feedback" id="error" role="alert" hidden>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 8v5m0 3h.01M10.3 3.9 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3l-7.5-13.1a2 2 0 0 0-3.4 0Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="error-text"></span>
+      </div>
+
+      <div class="details">
+        <p class="detail">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5 9.2 17 19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Changes apply immediately. No reboot needed.</span>
+        </p>
+        <p class="detail">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5 19 6v5.3c0 4.3-2.9 7.5-7 9.2-4.1-1.7-7-4.9-7-9.2V6l7-2.5Z" stroke="currentColor" stroke-width="1.7"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Your other status bar icon settings stay unchanged.</span>
+        </p>
+      </div>
+      <p class="foot">Turn the switch off before removing the module to restore the icon.</p>
+    </section>
+  </main>
+  <script>
+    const MODULE = 'hyperflight';
+    const SCRIPT = `/data/adb/modules/${MODULE}/switch.sh `;
+    const $ = (selector) => document.querySelector(selector);
+    const toggle = $('#switch');
+    let callbackId = 0;
+
+    function execute(action) {
+      return new Promise((resolve, reject) => {
+        if (!window.ksu || typeof window.ksu.exec !== 'function') {
+          reject(new Error('Open HyperFlight from KernelSU Next.'));
+          return;
+        }
+        const callback = `hyperflight_${Date.now()}_${callbackId++}`;
+        window[callback] = (code, output, error) => {
+          delete window[callback];
+          resolve({ code, output: (output || '').trim(), error: (error || '').trim() });
+        };
+        try {
+          window.ksu.exec(`sh ${SCRIPT}${action}`, '{}', callback);
+        } catch (error) {
+          delete window[callback];
+          reject(error);
+        }
+      });
+    }
+
+    function paint(state) {
+      const hidden = state === 'hide';
+      toggle.checked = hidden;
+      $('#status').textContent = hidden ? 'Icon is hidden' : 'Icon is visible';
+      $('#control').classList.toggle('enabled', hidden);
+    }
+
+    function showError(message) {
+      $('#error-text').textContent = message.replace(/^!\s*/, '');
+      $('#error').hidden = false;
+    }
+
+    async function refresh() {
+      const result = await execute('state');
+      if (result.code || !/^(show|hide)$/.test(result.output)) {
+        throw new Error(result.output || result.error || 'Could not read the setting.');
+      }
+      paint(result.output);
+      $('#error').hidden = true;
+    }
+
+    async function initialize() {
+      try {
+        await refresh();
+        toggle.disabled = false;
+      } catch (error) {
+        $('#status').textContent = 'Switch unavailable';
+        showError(error.message || 'Could not connect to the module.');
+      }
+    }
+
+    toggle.addEventListener('change', async () => {
+      const requested = toggle.checked ? 'hide' : 'show';
+      toggle.disabled = true;
+      $('#error').hidden = true;
+      $('#status').textContent = requested === 'hide' ? 'Hiding icon…' : 'Showing icon…';
+      try {
+        const result = await execute(requested);
+        if (result.code) throw new Error(result.output || result.error || 'The setting was not changed.');
+        await refresh();
+      } catch (error) {
+        showError(error.message || 'Could not change the setting.');
+        try { await refresh(); } catch (_) { /* Keep the last visible state. */ }
+      } finally {
+        toggle.disabled = false;
+      }
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && !toggle.disabled) refresh().catch(() => {});
+    });
+
+    initialize();
+  </script>
+</body>
+</html>

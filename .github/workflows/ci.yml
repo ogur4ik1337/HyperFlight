@@ -1,0 +1,39 @@
+name: Build and package check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Check shell syntax
+        run: sh -n module/customize.sh module/switch.sh
+      - name: Build module archive
+        run: |
+          cd module
+          zip -r ../HyperFlight.zip . -x '*.DS_Store'
+      - name: Check archive layout
+        run: |
+          unzip -l HyperFlight.zip
+          unzip -Z1 HyperFlight.zip | grep -Fx 'module.prop'
+          unzip -Z1 HyperFlight.zip | grep -Fx 'customize.sh'
+          unzip -Z1 HyperFlight.zip | grep -Fx 'switch.sh'
+          unzip -Z1 HyperFlight.zip | grep -Fx 'webroot/index.html'
+          if unzip -Z1 HyperFlight.zip | grep -q '^module/'; then
+            echo 'Archive must contain module files at its root.' >&2
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HyperFlight
+          path: HyperFlight.zip
+          if-no-files-found: error

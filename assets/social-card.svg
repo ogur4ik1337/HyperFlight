@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">HyperFlight</title>
+  <desc id="desc">HyperFlight hides or shows the airplane icon in the HyperOS status bar with a KernelSU switch.</desc>
+  <rect width="1200" height="630" fill="#111511"/>
+  <path d="M790 0h410v630H790c84-90 126-196 126-315S874 90 790 0Z" fill="#171d16"/>
+  <rect x="72" y="70" width="76" height="76" rx="24" fill="#c3f36b"/>
+  <path d="M110 82c5 0 9 4 9 9v15l22 12v6l-22-4v12l7 5v4l-16-4-16 4v-4l7-5v-12l-22 4v-6l22-12V91c0-5 4-9 9-9Z" fill="#1b2410"/>
+  <text x="172" y="125" fill="#f0f3eb" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700" letter-spacing="-1">HyperFlight</text>
+  <text x="72" y="285" fill="#f0f3eb" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="700" letter-spacing="-3">Hide the airplane icon.</text>
+  <text x="72" y="365" fill="#a6afa1" font-family="Arial, Helvetica, sans-serif" font-size="33">A simple HyperOS status bar switch.</text>
+  <rect x="72" y="450" width="198" height="62" rx="31" fill="#c3f36b"/>
+  <text x="171" y="491" text-anchor="middle" fill="#1b2410" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">NO REBOOT</text>
+  <rect x="854" y="183" width="278" height="264" rx="38" fill="#222920" stroke="#3a4436" stroke-width="2"/>
+  <rect x="882" y="211" width="222" height="72" rx="22" fill="#2a3227"/>
+  <path d="M927 226c6 0 10 5 10 11v16l24 13v7l-24-5v14l8 6v5l-18-5-18 5v-5l8-6v-14l-24 5v-7l24-13v-16c0-6 4-11 10-11Z" fill="#a6afa1"/>
+  <rect x="973" y="231" width="105" height="10" rx="5" fill="#e4e9df"/>
+  <rect x="973" y="252" width="72" height="8" rx="4" fill="#98a291"/>
+  <rect x="882" y="305" width="222" height="112" rx="24" fill="#2a3227"/>
+  <circle cx="925" cy="361" r="26" fill="#c3f36b"/>
+  <path d="m918 361 5 5 11-12" fill="none" stroke="#1b2410" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="965" y="344" width="112" height="10" rx="5" fill="#e4e9df"/>
+  <rect x="965" y="367" width="82" height="8" rx="4" fill="#98a291"/>
+  <rect x="1042" y="385" width="44" height="22" rx="11" fill="#c3f36b"/>
+  <circle cx="1075" cy="396" r="8" fill="#1b2410"/>
+  <text x="72" y="574" fill="#737e6f" font-family="Arial, Helvetica, sans-serif" font-size="18" letter-spacing="1.5">KERNELSU MODULE · HYPEROS ONLY</text>
+</svg>
